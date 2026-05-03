@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+#声明版本号
+kind: Deployment
+#kind=类型，意思是这是一个deployment的类型
+
+metadata:
+  name: nginx-deployment
+#命名
+spec:
+#有规则的意思
+  replicas: 1
+#指定同时间只有一个pod运行
+  selector:
+#选择器
+    matchLabels:
+#标签匹配选项
+      app: nginx
+#标签
+#意思是使用选择器按照标签匹配匹配为app:nginx
+  template:
+#资源模板意思是后面创建的pod都按这个模板生成
+    metadata:
+#身份描述
+      labels:
+#标签
+        app: nginx
+#给这一批pod打标记说明这是nginx应用，然后去service里面找对应端口 deployment也认标签
+    #总体来说创建了一个pod里面的容器是nginx定了标签和pod数量
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80

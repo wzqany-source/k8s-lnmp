@@ -1,0 +1,23 @@
+apiVersion: v1
+#版本
+kind: Service
+#定义类型
+metadata:
+  name: mysql-service
+#命名
+spec:
+#规则
+  selector:
+    app: mysql
+#选择器和匹配的标签
+  ports:
+#端口
+    - protocol: TCP
+#使用的协议
+      port: 3306
+#service的端口
+      targetPort: 3306
+#转发到pod的端口 
+  type: ClusterIP
+#集群内部IP
+#自动找到所有标签是 app: mysql 的 MySQL Pod并把流量给他们，只有这个标签才能用这个端口的流量

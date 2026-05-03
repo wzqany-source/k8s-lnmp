@@ -1,0 +1,16 @@
+apiVersion: v1
+#版本号
+kind: PersistentVolumeClaim 
+#声明这是干什么的
+metadata:
+  name: mysql-pvc
+#命名
+spec:
+  accessModes:
+    - ReadWriteOnce
+#声明同一时间只能有一个pod使用这个
+
+  resources:
+    requests:
+      storage: 5Gi
+#申请的空间 
